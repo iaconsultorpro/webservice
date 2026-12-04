@@ -2,6 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "miservice",
   "compatibility_date": "2026-11-10",
+  "build": {
+    "command": "npm run build",
+    "outputDirectory": "dist"
+  },
   "observability": {
     "enabled": true
   },

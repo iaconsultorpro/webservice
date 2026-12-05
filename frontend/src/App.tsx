@@ -232,7 +232,10 @@ function Paywall({ user, onRefresh, expired, onBack, wallet, onLogout }: { user:
               <div style={s.walletAlias}>{wallet || 'onedigital.dolarapp'}</div>
               <div style={s.walletLabel}>Monto: <b>{PLANS.find(p => p.id === selected)?.price}</b></div>
             </div>
-            <p style={s.paySub}>Después de transferir, avisanos acá. Tu acceso se activa al confirmar el pago.</p>
+            <p style={s.paySub}>
+              Después de transferir, enviá el comprobante a <b>iaconsultorpro@gmail.com</b> indicando tu email
+              ({user.email}) y confirmá acá abajo. El pago se revisa y tu acceso se activa en menos de 24 hs.
+            </p>
             <input style={s.input} placeholder="N° de operación / referencia (opcional)" value={ref} onChange={e => setRef(e.target.value)} />
             <button style={s.cta} disabled={sending} onClick={notifyPaid}>{sending ? 'Enviando…' : 'Ya transferí · Confirmar pago'}</button>
             <button style={s.ghost} onClick={() => setStep('plans')}>← Volver</button>

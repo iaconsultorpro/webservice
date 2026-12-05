@@ -1,9 +1,13 @@
 // Landing page component for MiService
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const WALLET_ALIAS = 'onedigital.dolarapp'
+const CONTACT_EMAIL = 'iaconsultorpro@gmail.com'
+const APP_URL = 'https://miservice.iaconsultorpro.workers.dev'
 
 const PLANS = [
   { id: 'mensual', name: 'MENSUAL', price: 'ARS $7.400', per: '/ mes', note: '', sub: '' },
@@ -56,6 +60,7 @@ export default function Landing() {
   const testLabRef = useRef<HTMLDivElement>(null)
   const faqRef = useRef<HTMLDivElement>(null)
   const footerRef = useRef<HTMLDivElement>(null)
+  const [payPlan, setPayPlan] = useState<typeof PLANS[number] | null>(null)
 
   useEffect(() => {
     // Hero entrance animation
@@ -354,8 +359,8 @@ export default function Landing() {
               </ul>
               <button 
                 className={`plan-cta ${plan.id === 'anual' ? 'plan-cta-primary' : ''}`}
-                onClick={scrollToApp}
-                aria-label={`Elegir plan ${plan.name} - abre la app`}
+                onClick={() => setPayPlan(plan)}
+                aria-label={`Pagar plan ${plan.name}`}
               >
                 {plan.id === 'anual' ? '🔥 Elegir este plan' : 'Elegir plan'}
               </button>
@@ -530,6 +535,68 @@ export default function Landing() {
           <p className="footer-legal">No sustituye el manual del fabricante · Uso personal</p>
         </div>
       </footer>
+
+      {/* Modal de pago */}
+      {payPlan && (
+        <div
+          className="pay-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pay-modal-title"
+          onClick={() => setPayPlan(null)}
+        >
+          <div className="pay-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="pay-modal-close" onClick={() => setPayPlan(null)} aria-label="Cerrar">×</button>
+            <div className="pay-modal-badge">Plan {payPlan.name}</div>
+            <h3 id="pay-modal-title" className="pay-modal-title">
+              {payPlan.price} <span className="pay-modal-per">{payPlan.per}</span>
+            </h3>
+            <ol className="pay-steps">
+              <li>
+                <strong>Transferí {payPlan.price}</strong> a la billetera virtual:
+                <div className="pay-alias">
+                  <span>{WALLET_ALIAS}</span>
+                  <button
+                    type="button"
+                    className="pay-copy"
+                    onClick={() => { navigator.clipboard?.writeText(WALLET_ALIAS) }}
+                  >
+                    Copiar
+                  </button>
+                </div>
+              </li>
+              <li>
+                <strong>Enviá el comprobante</strong> a{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{' '}
+                indicando el <strong>email con el que te registrás</strong> en la app y el plan elegido.
+              </li>
+              <li>
+                Revisamos el pago y activamos tu acceso <strong>en menos de 24 hs</strong>. Te avisamos por email.
+              </li>
+            </ol>
+            <p className="pay-modal-note">
+              ¿Todavía no tenés cuenta? Creala gratis (7 días) y después enviá el comprobante con ese email.
+            </p>
+            <div className="pay-modal-actions">
+              <a
+                className="landing-cta-primary pay-modal-btn"
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Comprobante de pago MiService · Plan ${payPlan.name}`)}&body=${encodeURIComponent(`Hola, adjunto el comprobante de pago del plan ${payPlan.name} (${payPlan.price} ${payPlan.per}).\n\nMi email de la app: \nPlan elegido: ${payPlan.name}\nAlias destino: ${WALLET_ALIAS}\n\n(Adjuntá la imagen del comprobante en este correo)`)}`}
+              >
+                ✉️ Enviar comprobante
+              </a>
+              <a
+                className="landing-cta-secondary pay-modal-btn"
+                href={APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Entrar a la app
+              </a>
+            </div>
+            <p className="pay-modal-review">⏳ El pago será revisado dentro de las 24 hs. Una vez aprobado, podrás acceder a la app.</p>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

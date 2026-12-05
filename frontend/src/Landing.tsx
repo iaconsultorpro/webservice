@@ -39,7 +39,7 @@ const FAQ = [
   },
   {
     q: '¿Mis datos están seguros?',
-    a: 'Sí. Usamos Supabase (PostgreSQL) con autenticación segura, Cloudflare Workers para la API, y encriptación en tránsito. No vendemos tus datos.'
+    a: 'Sí. Usamos Cloudflare (base de datos D1) con autenticación segura, contraseñas cifradas y conexiones HTTPS. No vendemos tus datos.'
   },
   {
     q: '¿Funciona en iOS y Android?',
@@ -263,7 +263,7 @@ export default function Landing() {
             <div className="hero-trust">
               <span className="trust-badge">✓ Sin permanencia</span>
               <span className="trust-badge">✓ Pago manual seguro</span>
-              <span className="trust-badge">✓ Datos en Argentina</span>
+              <span className="trust-badge">✓ Datos cifrados</span>
             </div>
           </div>
           <div className="hero-video" aria-label="Video demostrativo de MiService">

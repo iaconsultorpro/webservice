@@ -345,12 +345,12 @@ export default function Landing() {
               </div>
               {plan.sub && <div className="plan-sub">{plan.sub}</div>}
               <ul className="plan-features">
-                <li>✓ Vehículos ilimitados</li>
-                <li>✓ Alertas por KM y vencimiento</li>
-                <li>✓ Historial de costos y comprobantes</li>
-                <li>✓ Estimación automática de KM</li>
-                <li>✓ Notificaciones push</li>
-                <li>✓ 16 plantillas de service</li>
+                <li>Vehículos ilimitados</li>
+                <li>Alertas por KM y vencimiento</li>
+                <li>Historial de costos y comprobantes</li>
+                <li>Estimación automática de KM</li>
+                <li>Notificaciones push</li>
+                <li>16 plantillas de service</li>
               </ul>
               <button 
                 className={`plan-cta ${plan.id === 'anual' ? 'plan-cta-primary' : ''}`}

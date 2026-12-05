@@ -85,61 +85,47 @@ export default function Landing() {
       ease: 'power2.out'
     }, '-=0.6')
 
-    // Reveal-on-scroll robusto: IntersectionObserver determinista.
-    // Nunca deja contenido atascado en opacity:0 (bug de ScrollTrigger con
-    // saltos de ancla, video cargando y layout dinámico).
-    let io: IntersectionObserver | undefined
+    // Reveal-on-scroll a prueba de balas (basado en scroll, determinista).
+    // Revela cada tarjeta cuando su borde superior entra al viewport y también
+    // todo lo que ya quedó por encima (saltos de ancla, scroll rápido, restauración
+    // de scroll). Así NUNCA queda contenido atascado en opacity:0.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const revealEls = Array.from(
       document.querySelectorAll<HTMLElement>(
         '.stat-card, .benefit-card, .plan-card, .lab-step, .faq-item, .footer-col'
       )
     )
-    if (!reduceMotion && typeof IntersectionObserver !== 'undefined' && revealEls.length) {
+    let revealPassed: (() => void) | undefined
+    if (!reduceMotion && revealEls.length) {
       revealEls.forEach((el) => gsap.set(el, { opacity: 0, y: 40 }))
-      io = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return
-            const el = entry.target as HTMLElement
+      revealPassed = () => {
+        const vh = window.innerHeight
+        revealEls.forEach((el) => {
+          if (el.dataset.revealed) return
+          if (el.getBoundingClientRect().top < vh) {
+            el.dataset.revealed = '1'
             const siblings = el.parentElement ? Array.from(el.parentElement.children) : [el]
             const index = Math.max(0, siblings.indexOf(el))
             gsap.to(el, {
               opacity: 1,
               y: 0,
-              duration: 0.7,
+              duration: 0.6,
               ease: 'power2.out',
-              delay: Math.min(index * 0.08, 0.4),
+              delay: Math.min(index * 0.06, 0.24),
               overwrite: true,
               onComplete: () => gsap.set(el, { clearProps: 'transform' }),
             })
-            obs.unobserve(el)
-          })
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-      )
-      revealEls.forEach((el) => io!.observe(el))
-    }
-
-    // Garantía extra: si algo quedó en opacity:0 pero ya está a la vista
-    // (o el navegador restauró el scroll / se entró por ancla), lo mostramos.
-    const revealVisible = () => {
-      const vh = window.innerHeight
-      document
-        .querySelectorAll<HTMLElement>(
-          '.stat-card, .benefit-card, .plan-card, .lab-step, .faq-item, .footer-col'
-        )
-        .forEach((el) => {
-          if (parseFloat(getComputedStyle(el).opacity) === 0) {
-            if (el.getBoundingClientRect().top < vh) {
-              gsap.to(el, { opacity: 1, y: 0, duration: 0.5, overwrite: true })
-            }
           }
         })
-      ScrollTrigger.refresh()
+      }
+      window.addEventListener('scroll', revealPassed, { passive: true })
+      window.addEventListener('resize', revealPassed)
+      window.addEventListener('hashchange', revealPassed)
+      revealPassed()
     }
-    window.addEventListener('load', revealVisible)
-    window.addEventListener('hashchange', revealVisible)
+    const onLoadRefresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', onLoadRefresh)
+    window.addEventListener('hashchange', onLoadRefresh)
 
     // Parallax on hero video
     if (heroRef.current && videoRef.current) {
@@ -174,9 +160,13 @@ export default function Landing() {
     })
 
     return () => {
-      io?.disconnect()
-      window.removeEventListener('load', revealVisible)
-      window.removeEventListener('hashchange', revealVisible)
+      if (revealPassed) {
+        window.removeEventListener('scroll', revealPassed)
+        window.removeEventListener('resize', revealPassed)
+        window.removeEventListener('hashchange', revealPassed)
+      }
+      window.removeEventListener('load', onLoadRefresh)
+      window.removeEventListener('hashchange', onLoadRefresh)
       ScrollTrigger.getAll().forEach(t => t.kill())
       gsap.killTweensOf('*')
     }

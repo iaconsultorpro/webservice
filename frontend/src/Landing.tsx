@@ -85,32 +85,61 @@ export default function Landing() {
       ease: 'power2.out'
     }, '-=0.6')
 
-    // Scroll-triggered animations
-    const sections = [
-      { ref: statsRef, selector: '.stat-card', stagger: 0.1 },
-      { ref: benefitsRef, selector: '.benefit-card', stagger: 0.1 },
-      { ref: pricingRef, selector: '.plan-card', stagger: 0.12 },
-      { ref: testLabRef, selector: '.lab-step', stagger: 0.1 },
-      { ref: faqRef, selector: '.faq-item', stagger: 0.08 },
-      { ref: footerRef, selector: '.footer-col', stagger: 0.1 },
-    ]
+    // Reveal-on-scroll robusto: IntersectionObserver determinista.
+    // Nunca deja contenido atascado en opacity:0 (bug de ScrollTrigger con
+    // saltos de ancla, video cargando y layout dinámico).
+    let io: IntersectionObserver | undefined
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const revealEls = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '.stat-card, .benefit-card, .plan-card, .lab-step, .faq-item, .footer-col'
+      )
+    )
+    if (!reduceMotion && typeof IntersectionObserver !== 'undefined' && revealEls.length) {
+      revealEls.forEach((el) => gsap.set(el, { opacity: 0, y: 40 }))
+      io = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+            const el = entry.target as HTMLElement
+            const siblings = el.parentElement ? Array.from(el.parentElement.children) : [el]
+            const index = Math.max(0, siblings.indexOf(el))
+            gsap.to(el, {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: 'power2.out',
+              delay: Math.min(index * 0.08, 0.4),
+              overwrite: true,
+              onComplete: () => gsap.set(el, { clearProps: 'transform' }),
+            })
+            obs.unobserve(el)
+          })
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      )
+      revealEls.forEach((el) => io!.observe(el))
+    }
 
-    sections.forEach(({ ref, selector, stagger }) => {
-      if (ref.current) {
-        gsap.from(selector, {
-          scrollTrigger: {
-            trigger: ref.current,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
-          y: 40,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power2.out',
-          stagger,
+    // Garantía extra: si algo quedó en opacity:0 pero ya está a la vista
+    // (o el navegador restauró el scroll / se entró por ancla), lo mostramos.
+    const revealVisible = () => {
+      const vh = window.innerHeight
+      document
+        .querySelectorAll<HTMLElement>(
+          '.stat-card, .benefit-card, .plan-card, .lab-step, .faq-item, .footer-col'
+        )
+        .forEach((el) => {
+          if (parseFloat(getComputedStyle(el).opacity) === 0) {
+            if (el.getBoundingClientRect().top < vh) {
+              gsap.to(el, { opacity: 1, y: 0, duration: 0.5, overwrite: true })
+            }
+          }
         })
-      }
-    })
+      ScrollTrigger.refresh()
+    }
+    window.addEventListener('load', revealVisible)
+    window.addEventListener('hashchange', revealVisible)
 
     // Parallax on hero video
     if (heroRef.current && videoRef.current) {
@@ -145,6 +174,9 @@ export default function Landing() {
     })
 
     return () => {
+      io?.disconnect()
+      window.removeEventListener('load', revealVisible)
+      window.removeEventListener('hashchange', revealVisible)
       ScrollTrigger.getAll().forEach(t => t.kill())
       gsap.killTweensOf('*')
     }

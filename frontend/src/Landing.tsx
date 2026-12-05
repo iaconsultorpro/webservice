@@ -8,6 +8,8 @@ gsap.registerPlugin(ScrollTrigger)
 const WALLET_ALIAS = 'onedigital.dolarapp'
 const CONTACT_EMAIL = 'iaconsultorpro@gmail.com'
 const APP_URL = 'https://miservice.iaconsultorpro.workers.dev'
+const APP_LOGIN_URL = `${APP_URL}?login=1`
+const APP_SIGNUP_URL = `${APP_URL}?signup=1`
 
 const PLANS = [
   { id: 'mensual', name: 'MENSUAL', price: 'ARS $7.400', per: '/ mes', note: '', sub: '' },
@@ -197,7 +199,7 @@ export default function Landing() {
   }, [])
 
   function scrollToApp() {
-    window.open('https://miservice.iaconsultorpro.workers.dev', '_blank')
+    window.open(APP_SIGNUP_URL, '_blank')
   }
 
   function handleEmailSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -208,7 +210,7 @@ export default function Landing() {
     
     // Store email for pre-fill in app
     localStorage.setItem('miservice_landing_email', email)
-    window.open(`https://miservice.iaconsultorpro.workers.dev?email=${encodeURIComponent(email)}`, '_blank')
+    window.open(`${APP_SIGNUP_URL}&email=${encodeURIComponent(email)}`, '_blank')
   }
 
   return (
@@ -225,7 +227,7 @@ export default function Landing() {
           <a href="#lab">Test Lab</a>
           <a href="#faq">Preguntas</a>
         </div>
-        <a href="https://miservice.iaconsultorpro.workers.dev" className="nav-cta" target="_blank" rel="noopener noreferrer">
+        <a href={APP_LOGIN_URL} className="nav-cta" target="_blank" rel="noopener noreferrer">
           Entrar a la app
         </a>
       </nav>
@@ -508,7 +510,7 @@ export default function Landing() {
           <nav className="footer-col" aria-label="Enlaces de la app">
             <h4>La app</h4>
             <ul>
-              <li><a href="https://miservice.iaconsultorpro.workers.dev" target="_blank" rel="noopener">Entrar a MiService</a></li>
+              <li><a href={APP_LOGIN_URL} target="_blank" rel="noopener">Entrar a MiService</a></li>
               <li><a href="#beneficios">Beneficios</a></li>
               <li><a href="#planes">Planes</a></li>
               <li><a href="#lab">Test Lab</a></li>
@@ -592,7 +594,7 @@ export default function Landing() {
               </a>
               <a
                 className="landing-cta-secondary pay-modal-btn"
-                href={APP_URL}
+                href={APP_LOGIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >

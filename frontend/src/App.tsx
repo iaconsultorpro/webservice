@@ -71,6 +71,7 @@ export default function App() {
   const [adminUser, setAdminUser] = useState<any>(() => readSession(ADMIN_SESSION_KEY))
   const [showIntro, setShowIntro] = useState(true)
   const [prefillEmail, setPrefillEmail] = useState<string>('')
+  const [authScreen, setAuthScreen] = useState<'none' | 'login' | 'signup'>('none')
 
   // Intro: portada estática 1s y se pasa al login
   useEffect(() => {
@@ -85,6 +86,9 @@ export default function App() {
     const params = new URLSearchParams(window.location.search)
     const urlEmail = params.get('email')
     const storedEmail = localStorage.getItem('miservice_landing_email')
+    // El CTA de la landing pide explícitamente login o registro.
+    if (params.get('signup')) setAuthScreen('signup')
+    else if (params.get('login')) setAuthScreen('login')
     if (urlEmail) {
       setPrefillEmail(urlEmail)
       // Clean URL without reloading
@@ -92,6 +96,8 @@ export default function App() {
     } else if (storedEmail) {
       setPrefillEmail(storedEmail)
       localStorage.removeItem('miservice_landing_email')
+    } else if (params.get('login') || params.get('signup')) {
+      window.history.replaceState({}, '', window.location.pathname)
     }
   }, [])
 
@@ -134,10 +140,10 @@ export default function App() {
   // Show Landing page for unauthenticated users, Login form when they come from landing CTA
   return (
     <div style={s.app}>
-      {!user && !prefillEmail
+      {!user && !prefillEmail && authScreen === 'none'
         ? <Landing />
         : !user
-        ? <Login onAdminLogin={enterAdmin} onUserLogin={enterUser} prefillEmail={prefillEmail} />
+        ? <Login onAdminLogin={enterAdmin} onUserLogin={enterUser} prefillEmail={prefillEmail} initialRegister={authScreen === 'signup'} />
         : <Gate user={user} onLogout={logout} />}
     </div>
   )
@@ -2084,14 +2090,15 @@ function AdminPayments({ onBack }: { onBack: () => void }) {
 }
 
 // ================= LOGIN =================
-function Login({ onAdminLogin, onUserLogin, prefillEmail = '' }: {
+function Login({ onAdminLogin, onUserLogin, prefillEmail = '', initialRegister = false }: {
   onAdminLogin: (email: string, token: string, exp: number) => void
   onUserLogin: (email: string, token: string, exp: number) => void
   prefillEmail?: string
+  initialRegister?: boolean
 }) {
   const [email, setEmail] = useState(prefillEmail)
   const [password, setPassword] = useState('')
-  const [isRegister, setIsRegister] = useState(false)
+  const [isRegister, setIsRegister] = useState(initialRegister)
   const [message, setMessage] = useState('')
   const [adminMode, setAdminMode] = useState(false)
   const [adminEmail, setAdminEmail] = useState('')

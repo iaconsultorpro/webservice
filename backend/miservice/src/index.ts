@@ -257,6 +257,8 @@ const noAccess = (c: any) => c.json({ error: 'No autorizado' }, 403)
 app.get('/', (c) => c.text('MiService Backend activo'))
 
 app.get('/api/test-db', async (c) => {
+  // Diagnóstico: solo el administrador autenticado puede consultarlo.
+  if (!requireAdmin(c)) return c.json({ error: 'No autorizado' }, 403)
   try {
     const result = await c.env.DB.prepare('SELECT 1').first()
     return c.json({ message: 'Conexión a D1 exitosa', result })
@@ -347,6 +349,11 @@ app.post('/api/auth/register', async (c) => {
   const password = String(body.password || '')
 
   if (!isEmail(email)) return c.json({ error: 'Email inválido' }, 400)
+  // El correo del administrador no puede registrarse como cuenta de usuario:
+  // evita que un tercero lo "reclame" y reciba trato de administrador.
+  if (email === adminEmailOf(c)) {
+    return c.json({ error: 'No pudimos crear la cuenta. Si ya tenés una, iniciá sesión.' }, 400)
+  }
   if (password.length < 8) return c.json({ error: 'La contraseña debe tener al menos 8 caracteres.' }, 400)
   if (password.length > 200) return c.json({ error: 'La contraseña es demasiado larga.' }, 400)
 
@@ -859,7 +866,10 @@ app.get('/api/receipts/:id', async (c) => {
   return c.body(bytes, 200, {
     'Content-Type': row.mime,
     'X-Content-Type-Options': 'nosniff',
-    'Cache-Control': 'public, max-age=31536000, immutable',
+    'Cross-Origin-Resource-Policy': 'same-site',
+    'Content-Disposition': 'inline',
+    // El UUID es la capacidad de acceso: no cachear en intermediarios.
+    'Cache-Control': 'private, max-age=86400',
   })
 })
 

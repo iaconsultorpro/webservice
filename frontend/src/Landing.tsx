@@ -517,9 +517,11 @@ export default function Landing() {
           <nav className="footer-col" aria-label="Legal y soporte">
             <h4>Legal</h4>
             <ul>
-              <li><a href="/legal/terminos.html">Términos de uso</a></li>
+              <li><a href="/legal/terminos.html">Términos y condiciones</a></li>
               <li><a href="/legal/privacidad.html">Política de privacidad</a></li>
-              <li><a href="/legal/cookies.html">Cookies</a></li>
+              <li><a href="/legal/cookies.html">Política de cookies</a></li>
+              <li><a href="/legal/deslinde.html">Deslinde de responsabilidad</a></li>
+              <li><a href="/legal/baja.html">Baja de cuenta</a></li>
             </ul>
           </nav>
           <div className="footer-col footer-contact">
@@ -532,7 +534,11 @@ export default function Landing() {
         </div>
         <div className="footer-bottom">
           <p>© 2025 MiService. Todos los derechos reservados.</p>
-          <p className="footer-legal">No sustituye el manual del fabricante · Uso personal</p>
+          <p className="footer-legal">
+            No sustituye el manual del fabricante · Uso personal ·{' '}
+            <a href="/legal/deslinde.html">Deslinde</a> ·{' '}
+            <a href="/legal/baja.html">Baja</a>
+          </p>
         </div>
       </footer>
 
@@ -594,6 +600,12 @@ export default function Landing() {
               </a>
             </div>
             <p className="pay-modal-review">⏳ El pago será revisado dentro de las 24 hs. Una vez aprobado, podrás acceder a la app.</p>
+            <p className="pay-modal-terms">
+              Al continuar aceptás los{' '}
+              <a href="/legal/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a>, la{' '}
+              <a href="/legal/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y el{' '}
+              <a href="/legal/deslinde.html" target="_blank" rel="noopener">Deslinde de responsabilidad</a>.
+            </p>
           </div>
         </div>
       )}

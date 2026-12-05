@@ -244,6 +244,7 @@ function Paywall({ user, onRefresh, expired, onBack, wallet, onLogout }: { user:
 
         {onBack && <button style={s.ghost} onClick={onBack}>← Volver a la app</button>}
         <button style={s.logout} onClick={() => (onLogout ? onLogout() : signOutEverywhere())}>Cerrar sesión ({user.email})</button>
+        <LegalLinks />
       </div>
     </div>
   )
@@ -258,7 +259,25 @@ function Pending({ user, onRefresh }: { user: any; onRefresh: () => void }) {
         <p style={s.paySub}>Recibimos tu aviso para <b>{user.email}</b>.<br />Estamos verificando la transferencia. Puede demorar hasta 24 hs.</p>
         <button style={s.cta} onClick={onRefresh}>Ya me aprobaron · Reintentar</button>
         <button style={s.logout} onClick={() => signOutEverywhere()}>Cerrar sesión</button>
+        <LegalLinks />
       </div>
+    </div>
+  )
+}
+
+// Enlaces legales + baja (común a paywall, pendiente y dashboard)
+function LegalLinks({ compact }: { compact?: boolean }) {
+  return (
+    <div style={compact ? s.legalLinksSm : s.legalLinks}>
+      <a style={s.legalLink} href="/legal/terminos.html" target="_blank" rel="noopener">Términos</a>
+      <span style={s.legalDot}>·</span>
+      <a style={s.legalLink} href="/legal/privacidad.html" target="_blank" rel="noopener">Privacidad</a>
+      <span style={s.legalDot}>·</span>
+      <a style={s.legalLink} href="/legal/cookies.html" target="_blank" rel="noopener">Cookies</a>
+      <span style={s.legalDot}>·</span>
+      <a style={s.legalLink} href="/legal/deslinde.html" target="_blank" rel="noopener">Deslinde</a>
+      <span style={s.legalDot}>·</span>
+      <a style={{ ...s.legalLink, color: '#f87171' }} href="/legal/baja.html" target="_blank" rel="noopener">Dar de baja</a>
     </div>
   )
 }
@@ -361,7 +380,10 @@ function Dashboard({ user, isAdmin, trialDays, wallet, onLogout }: { user: any; 
         )}
       </main>
 
-      <footer style={s.footer}>MiService v1.0.0 · Uso personal · No sustituye el manual del fabricante</footer>
+      <footer style={s.footer}>
+        <div>MiService v1.0.0 · Uso personal · No sustituye el manual del fabricante</div>
+        <LegalLinks compact />
+      </footer>
     </div>
   )
 }
@@ -2275,6 +2297,10 @@ const s: { [k: string]: React.CSSProperties } = {
   walletLabel: { color: '#8ba3c7', fontSize: '12px' },
   walletAlias: { fontSize: '22px', fontWeight: 800, color: '#38bdf8', margin: '6px 0', wordBreak: 'break-all' },
   logout: { width: '100%', background: 'transparent', border: 'none', color: '#5b7395', fontSize: '11.5px', marginTop: '14px', cursor: 'pointer', padding: '6px' },
+  legalLinks: { marginTop: '16px', paddingTop: '14px', borderTop: '1px solid #1e2d47', display: 'flex', flexWrap: 'wrap', gap: '6px', justifyContent: 'center', alignItems: 'center' },
+  legalLinksSm: { display: 'flex', flexWrap: 'wrap', gap: '6px', justifyContent: 'center', alignItems: 'center', marginTop: '6px' },
+  legalLink: { color: '#6b83a6', fontSize: '11px', textDecoration: 'underline', textUnderlineOffset: '2px' },
+  legalDot: { color: '#3a4d68', fontSize: '11px' },
   pendingItem: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', background: '#111c30', border: '1px solid #1e2d47', borderRadius: '12px', padding: '14px' },
   okBtn: { background: '#16a34a', color: '#fff', border: 'none', padding: '8px 14px', borderRadius: '8px', fontWeight: 700, fontSize: '12px', cursor: 'pointer' },
   noBtn: { background: 'transparent', color: '#f87171', border: '1px solid #7f1d1d', padding: '8px 14px', borderRadius: '8px', fontWeight: 700, fontSize: '12px', cursor: 'pointer' },

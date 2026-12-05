@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a1120" />
+  <title>Baja de cuenta · MiService</title>
+  <meta name="description" content="Solicitá la baja de tu cuenta de MiService y la eliminación de tus datos." />
+  <style>
+    :root { --bg:#070c16; --panel:#0e1726; --border:#1e2d47; --text:#e6eefb; --muted:#8ba3c7; --accent:#38bdf8; --danger:#f87171; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+    header.top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 28px; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:800; font-size:1.1rem; }
+    .brand img { width:32px; height:32px; border-radius:7px; }
+    .back { color:var(--accent); text-decoration:none; font-size:.9rem; font-weight:600; }
+    .back:hover { text-decoration:underline; }
+    h1 { font-size:1.9rem; margin: 0 0 6px; }
+    .updated { color:var(--muted); font-size:.85rem; margin-bottom: 24px; }
+    h2 { font-size:1.15rem; margin: 30px 0 10px; color:var(--accent); }
+    p, li { color:#c7d4e8; font-size:.97rem; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    a { color:var(--accent); }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:22px; margin:18px 0; }
+    .steps { counter-reset: s; list-style:none; padding:0; margin:0; display:grid; gap:14px; }
+    .steps > li { position:relative; padding-left:38px; margin:0; }
+    .steps > li::before { counter-increment:s; content:counter(s); position:absolute; left:0; top:0; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#04101f; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:.8rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:20px; padding:14px 20px; border-radius:11px; background:var(--danger); color:#1a0505; font-weight:800; text-decoration:none; font-size:1rem; border:none; }
+    .btn:hover { filter:brightness(1.05); }
+    .alt { display:block; text-align:center; margin-top:12px; font-size:.9rem; color:var(--muted); }
+    .note { background: rgba(56,189,248,.07); border-left:3px solid rgba(56,189,248,.45); border-radius:8px; padding:12px 16px; margin:16px 0; font-size:.92rem; }
+    .warn { background: rgba(248,113,113,.08); border-left:3px solid rgba(248,113,113,.5); border-radius:8px; padding:12px 16px; margin:16px 0; color:#ffd0d0; font-size:.92rem; }
+    footer { margin-top:44px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:.82rem; display:flex; flex-wrap:wrap; gap:8px 18px; }
+    footer a { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><img src="/logo.png" alt="" /> MiService</a>
+      <a class="back" href="/">← Volver al inicio</a>
+    </header>
+
+    <h1>Baja de cuenta</h1>
+    <p class="updated">Solicitá la cancelación del servicio y la eliminación de tus datos personales.</p>
+
+    <p>En <strong>MiService</strong> podés darte de baja cuando quieras. La baja implica la cancelación de tu acceso y, salvo obligaciones legales de conservación, la eliminación de tu cuenta y de los datos personales asociados.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">Cómo solicitar la baja</h2>
+      <ol class="steps">
+        <li><strong>Enviá la solicitud</strong> desde el correo con el que te registraste.</li>
+        <li>Usá el botón de abajo: abre tu cliente de email con el asunto y el texto ya preparados.</li>
+        <li>Si lo preferís, escribinos directamente a <a href="mailto:iaconsultorpro@gmail.com">iaconsultorpro@gmail.com</a>.</li>
+        <li>Confirmaremos la recepción y procesaremos la baja. La eliminación de datos puede demorar hasta <strong>30 días</strong> por razones de respaldo y seguridad.</li>
+      </ol>
+
+      <a class="btn" href="mailto:iaconsultorpro@gmail.com?subject=Solicitud%20de%20baja%20de%20cuenta%20-%20MiService&body=Hola%2C%20solicito%20la%20BAJA%20de%20mi%20cuenta%20y%20la%20eliminaci%C3%B3n%20de%20mis%20datos%20personales%20en%20MiService.%0A%0AEmail%20de%20la%20cuenta%3A%20%0ANombre%3A%20%0AMotivo%20(opcional)%3A%20%0A%0AAcepto%20que%20se%20elimine%20mi%20acceso%20y%20mis%20datos%20seg%C3%BAn%20la%20Pol%C3%ADtica%20de%20Privacidad.">
+        ✉️ Solicitar baja por email
+      </a>
+      <a class="alt" href="https://miservice.iaconsultorpro.workers.dev" target="_blank" rel="noopener">También podés iniciar sesión en la app y usar “Dar de baja” desde tu perfil.</a>
+    </div>
+
+    <div class="warn">La baja de la cuenta <strong>no genera automáticamente un reembolso</strong> de períodos ya abonados, salvo que la ley disponga lo contrario o exista un error imputable a MiService.</div>
+
+    <h2>Qué datos se eliminan</h2>
+    <ul>
+      <li>Tu cuenta, nombre y correo electrónico.</li>
+      <li>Tus vehículos, historial de services, costos y recordatorios.</li>
+      <li>Comprobantes e imágenes asociadas a tu cuenta.</li>
+    </ul>
+    <p>Podrán conservarse determinados registros cuando exista una obligación legal o sea necesario para la defensa de derechos, por el tiempo mínimo indispensable.</p>
+
+    <div class="note">¿Solo querés <strong>cancelar una suscripción</strong> pero mantener tu cuenta? En ese caso, indicá “cancelar renovación” en el correo y no “baja total”.</div>
+
+    <h2>Antes de irte</h2>
+    <p>Podés exportar tu historial o consultar tus datos conforme al derecho de acceso de la <a href="/legal/privacidad.html">Política de Privacidad</a>. Si tenés un problema con el Servicio, escribinos: muchas veces podemos ayudarte a resolverlo sin que pierdas tu información.</p>
+
+    <footer>
+      <a href="/legal/terminos.html">Términos</a>
+      <a href="/legal/privacidad.html">Privacidad</a>
+      <a href="/legal/cookies.html">Cookies</a>
+      <a href="/legal/deslinde.html">Deslinde</a>
+      <a href="/legal/baja.html">Baja de cuenta</a>
+      <span>© 2026 MiService</span>
+    </footer>
+  </div>
+</body>
+</html>

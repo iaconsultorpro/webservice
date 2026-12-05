@@ -2,9 +2,12 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://miservice-backend.iaconsultorpro.workers.dev; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; worker-src 'self' blob:; connect-src 'self' https://miservice-backend.iaconsultorpro.workers.dev https://uchbxscrolxqyovtlgoy.supabase.co wss://uchbxscrolxqyovtlgoy.supabase.co; media-src 'self' blob: data:; frame-src 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://miservice-backend.iaconsultorpro.workers.dev; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://miservice-backend.iaconsultorpro.workers.dev; font-src 'self' data:; manifest-src 'self'; worker-src 'self' blob:; connect-src 'self' https://miservice-backend.iaconsultorpro.workers.dev; media-src 'self' blob: data:; frame-src 'none'; upgrade-insecure-requests
 
 # Cache static assets aggressively
 /assets/*

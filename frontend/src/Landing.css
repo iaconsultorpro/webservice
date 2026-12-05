@@ -1306,6 +1306,16 @@
   font-weight: 600;
 }
 
+.pay-modal-terms {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #8ba3c7;
+  line-height: 1.5;
+}
+.pay-modal-terms a { color: #8ba3c7; text-decoration: underline; }
+.pay-modal-terms a:hover { color: var(--accent, #38bdf8); }
+
 @media (max-width: 480px) {
   .pay-modal { padding: 24px 18px 20px; }
   .pay-modal-title { font-size: 1.6rem; }

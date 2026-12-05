@@ -8,8 +8,8 @@ gsap.registerPlugin(ScrollTrigger)
 const WALLET_ALIAS = 'onedigital.dolarapp'
 const CONTACT_EMAIL = 'iaconsultorpro@gmail.com'
 const APP_URL = 'https://miservice.iaconsultorpro.workers.dev'
-const APP_LOGIN_URL = `${APP_URL}?login=1`
-const APP_SIGNUP_URL = `${APP_URL}?signup=1`
+const APP_LOGIN_URL = `${APP_URL}/app`
+const APP_SIGNUP_URL = `${APP_URL}/app?signup=1`
 
 const PLANS = [
   { id: 'mensual', name: 'MENSUAL', price: 'ARS $7.400', per: '/ mes', note: '', sub: '' },

@@ -6,8 +6,9 @@
 # API routes go to backend worker (handled by Workers, not Pages)
 /api/*  https://miservice-backend.iaconsultorpro.workers.dev/api/:splat  301
 
-# Legacy paths if any
-/app/*  /:splat  301
+# Consolidación: la landing y la app viven en un único origen (Cloudflare Worker).
+# La redirección de Pages se agrega solo en el build de Pages (scripts/pages-redirect.js),
+# para no crear un bucle en el propio Worker.
 
 # SPA fallback - Cloudflare Pages handles this automatically for single-page apps
 # Do not add explicit /* /index.html 200 as it causes infinite redirect loops

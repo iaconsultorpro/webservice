@@ -86,7 +86,9 @@ export default function App() {
     const params = new URLSearchParams(window.location.search)
     const urlEmail = params.get('email')
     const storedEmail = localStorage.getItem('miservice_landing_email')
-    // El CTA de la landing pide explícitamente login o registro.
+    // La ruta /app entra directo al acceso; la raíz muestra la landing.
+    const onAppPath = window.location.pathname.replace(/\/+$/, '').startsWith('/app')
+    if (onAppPath) setAuthScreen('login')
     if (params.get('signup')) setAuthScreen('signup')
     else if (params.get('login')) setAuthScreen('login')
     if (urlEmail) {
